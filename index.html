@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>العضم | Bone Science for Physical Therapy</title>
+<meta name="description" content="Interactive scroll presentation about bone anatomy, ossification, remodeling, fractures and osteoporosis for physical therapy students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090d;--ink:#f3ece0;--mute:#a79f92;--amber:#ffb454;--teal:#3de0d0;--rose:#ff6b6b;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--p:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.en{font-family:'Space Grotesk','Cairo',sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--amber);font-weight:700;letter-spacing:.2px}
+#bar{position:fixed;top:0;right:0;height:4px;width:100%;transform-origin:right;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--amber));z-index:50}
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+#nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px}
+#nav a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s;display:block}
+#nav a.on{background:var(--amber);transform:scale(1.7);box-shadow:0 0 12px var(--amber)}
+section{position:relative;z-index:1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:900;line-height:1.25}
+h2{font-size:clamp(2rem,5.5vw,4rem);margin-bottom:18px}
+h2 .en{font-size:.8em}
+.kicker{font-family:'Space Grotesk';direction:ltr;color:var(--teal);letter-spacing:4px;font-size:.8rem;margin-bottom:10px;display:block;text-align:right}
+p.lead{font-size:clamp(1.05rem,2.2vw,1.35rem);color:#ded6c8;max-width:760px}
+.reveal{opacity:0;transform:translateY(46px) scale(.98);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.reveal.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.6s}
+.pad{padding:130px 0}
+/* HERO */
+.scene{height:420vh}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.bg{position:absolute;inset:-8%;background-size:cover;background-position:center;will-change:transform}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,9,13,.15),rgba(7,9,13,.85) 75%)}
+#hero .bg{background-image:url(assets/bone-hero.jpg);transform:scale(calc(1 + var(--p)*.55)) rotate(calc(var(--p)*-5deg)) translateY(calc(var(--p)*-6%))}
+#hero .shade{background:linear-gradient(180deg,rgba(7,9,13,.35),rgba(7,9,13,.55) 60%,#07090d)}
+#hero .inner{position:relative;width:100%;text-align:center;padding:0 20px}
+#hero h1{font-size:clamp(4rem,16vw,12rem);letter-spacing:-2px;background:linear-gradient(180deg,#fff,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(255,180,84,.35));transform:translateY(calc(var(--p)*-120px));opacity:calc(1 - var(--p)*1.6)}
+#hero .sub{font-family:'Space Grotesk';direction:ltr;letter-spacing:.5em;color:var(--teal);font-size:clamp(.8rem,2vw,1.2rem);opacity:calc(1 - var(--p)*2.2)}
+#hero .ar{font-size:clamp(1.1rem,2.6vw,1.6rem);margin-top:14px;opacity:calc(1 - var(--p)*2.2)}
+.cap{position:absolute;right:50%;transform:translateX(50%) translateY(30px);width:min(92%,760px);text-align:center;font-size:clamp(1.3rem,3.6vw,2.4rem);font-weight:800;opacity:0;transition:.8s;bottom:16%;text-shadow:0 4px 30px #000}
+.cap.on{opacity:1;transform:translateX(50%)}
+.cap b{color:var(--amber)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Space Grotesk';font-size:.75rem;letter-spacing:.3em;color:var(--mute);direction:ltr;opacity:calc(1 - var(--p)*8)}
+.scroll-hint i{display:block;width:1px;height:46px;background:linear-gradient(var(--amber),transparent);margin:8px auto 0;animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* cards grid */
+.grid{display:grid;gap:18px;margin-top:44px}
+.g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(8px);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--amber);box-shadow:0 20px 50px rgba(255,180,84,.12)}
+.card .ic{font-size:2.2rem;display:block;margin-bottom:6px}
+.card h3{font-size:1.25rem;margin-bottom:6px}
+.card p{color:#cfc7b9;font-size:.98rem}
+.card small{color:var(--teal);font-family:'Space Grotesk';direction:ltr;display:block;font-size:.8rem}
+/* composition */
+.bars{margin-top:40px;display:grid;gap:22px;max-width:760px}
+.bar{background:rgba(255,255,255,.07);border-radius:99px;height:46px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(270deg,var(--amber),#ff8a3d);border-radius:99px;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.bar.t i{background:linear-gradient(270deg,var(--teal),#2aa8c4)}
+.bar.w i{background:linear-gradient(270deg,#7aa7ff,#5a6bff)}
+.bar span{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 20px;line-height:46px;font-weight:800;color:#07090d}
+.bar span em{font-style:normal;font-family:'Space Grotesk';direction:ltr}
+/* SCENE common */
+.panel{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:1150px;margin:0 auto;padding:0 28px}
+.steps{position:relative;min-height:300px}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(-40px);filter:blur(6px);transition:all .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.step.cur{opacity:1;transform:none;filter:none}
+.step h3{font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:8px}
+.step p{font-size:clamp(1rem,2vw,1.2rem);color:#ddd5c7;max-width:520px}
+.step .tag{font-family:'Space Grotesk';direction:ltr;color:var(--teal);font-size:.85rem;letter-spacing:3px;margin-bottom:8px}
+.step ul{margin:10px 22px 0 0;color:#ddd5c7}
+.dots{position:absolute;bottom:26px;right:50%;transform:translateX(50%);display:flex;gap:8px}
+.dots i{width:22px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);transition:.4s}
+.dots i.on{background:var(--amber);width:44px}
+/* bone svg */
+svg.bone{width:100%;max-height:82vh;filter:drop-shadow(0 20px 50px rgba(0,0,0,.6))}
+.hl{opacity:.0;transition:.6s}
+.lab{opacity:.22;transition:.5s;font-family:'Space Grotesk';font-size:13px;fill:#f3ece0}
+.lab.on{opacity:1;fill:var(--amber)}
+.ln{stroke:var(--amber);stroke-width:1.2;opacity:.2;transition:.5s}
+.ln.on{opacity:1}
+.hl.on{opacity:1}
+/* micro */
+#micro .bg{background-image:url(assets/bone-micro.jpg);transform:scale(calc(1.05 + var(--p)*.5)) translateX(calc(var(--p)*4%))}
+#micro .shade{background:linear-gradient(270deg,rgba(7,9,13,.92) 10%,rgba(7,9,13,.35) 70%,rgba(7,9,13,.7))}
+.mic-wrap{position:relative;max-width:1150px;margin:0 auto;width:100%;padding:0 28px}
+.mic-wrap .steps{max-width:520px}
+.badge{position:absolute;left:8%;top:18%;font-family:'Space Grotesk';direction:ltr;padding:10px 18px;border-radius:99px;border:1px solid var(--teal);color:var(--teal);background:rgba(7,9,13,.55);backdrop-filter:blur(6px);font-size:.9rem;letter-spacing:2px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.compare .card h3{font-size:1.5rem}
+/* horizontal shapes */
+.hs{height:380vh}
+.hs .track{display:flex;gap:26px;padding:0 8vw;will-change:transform;direction:ltr}
+.hs .card{direction:rtl;min-width:min(78vw,380px);height:min(60vh,430px);display:flex;flex-direction:column;justify-content:flex-end}
+.hs .card .big{position:absolute;top:10px;left:18px;font-size:6rem;opacity:.18;font-family:'Space Grotesk';direction:ltr;font-weight:700}
+.hs .card .sil{font-size:5rem;margin-bottom:auto;filter:drop-shadow(0 0 22px rgba(255,180,84,.35))}
+.hs .head{position:absolute;top:12vh;right:0;left:0;text-align:center;z-index:3}
+/* ossification svg */
+svg.oss .cart{fill:rgba(61,224,208,.55);transition:.8s}
+svg.oss .bn{fill:#efe3cf;transition:.8s;opacity:0}
+svg.oss .cav{fill:#7a4a1e;transition:.8s;opacity:0}
+svg.oss .sec{fill:#efe3cf;transition:.8s;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2)}
+svg.oss[data-st="1"] .bn{opacity:.55}
+svg.oss[data-st="2"] .bn,svg.oss[data-st="3"] .bn,svg.oss[data-st="4"] .bn{opacity:1}
+svg.oss[data-st="2"] .cav,svg.oss[data-st="3"] .cav,svg.oss[data-st="4"] .cav{opacity:1}
+svg.oss[data-st="3"] .sec,svg.oss[data-st="4"] .sec{opacity:1;transform:scale(1)}
+svg.oss[data-st="4"] .cart{fill:rgba(61,224,208,.0)}
+svg.oss[data-st="4"] .cap2{fill:rgba(61,224,208,.8)}
+svg.oss .cap2{fill:rgba(61,224,208,0);transition:.8s}
+svg.oss .pl{stroke:var(--teal);stroke-width:3;opacity:0;transition:.8s}
+svg.oss[data-st="3"] .pl{opacity:1}
+svg.oss[data-st="4"] .pl{opacity:1;stroke:#efe3cf;stroke-dasharray:6 6}
+/* osteo */
+#osteo .stick{background:radial-gradient(ellipse at 30% 40%,#1a1410,#07090d)}
+#lattice{width:100%;max-height:70vh;border-radius:26px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.score{font-family:'Space Grotesk';direction:ltr;font-size:clamp(3rem,10vw,6rem);font-weight:700;line-height:1;margin:6px 0}
+.state{font-family:'Space Grotesk';direction:ltr;padding:6px 16px;border-radius:99px;display:inline-block;font-weight:700;letter-spacing:2px;transition:.4s}
+/* heal */
+.timeline{position:relative;display:grid;gap:0;margin-top:50px}
+.tl{display:grid;grid-template-columns:130px 1fr;gap:24px;padding-bottom:40px;position:relative}
+.tl::before{content:"";position:absolute;right:64px;top:30px;bottom:-4px;width:2px;background:linear-gradient(var(--amber),transparent)}
+.tl:last-child::before{display:none}
+.tl .t{font-family:'Space Grotesk';direction:ltr;text-align:center;border:1px solid var(--amber);border-radius:16px;padding:8px 6px;height:max-content;background:#0e0b08;color:var(--amber);font-weight:700;z-index:2;font-size:.9rem}
+.tl h3{font-size:1.5rem}
+.tl p{color:#d6cebf}
+/* ring */
+.cycle{position:relative;width:min(88vw,520px);aspect-ratio:1;margin:50px auto 0}
+.cycle .node{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:.85rem;font-weight:800;border:1px solid var(--line);background:#11141a;transition:.5s;line-height:1.3;padding:6px}
+.cycle .node.on{border-color:var(--amber);background:#241b10;box-shadow:0 0 36px rgba(255,180,84,.5);transform:scale(1.12)}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%}
+.cycle .mid{position:absolute;inset:34%;display:grid;place-items:center;text-align:center;font-size:.95rem;color:var(--mute)}
+/* fracture */
+.fr{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fr svg{width:90px;height:150px;margin-bottom:10px}
+.fr path,.fr line,.fr polyline{stroke:var(--amber);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fr .b{fill:#efe3cf22;stroke:#efe3cf88;stroke-width:2}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:20px}
+.q h3{font-size:1.2rem;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:right;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;cursor:pointer;margin-top:8px;transition:.25s}
+.opt:hover{border-color:var(--amber);transform:translateX(-6px)}
+.opt.ok{background:rgba(61,224,208,.18);border-color:var(--teal)}
+.opt.no{background:rgba(255,107,107,.15);border-color:var(--rose)}
+.note{margin-top:10px;color:var(--teal);display:none}
+.final{text-align:center;padding:160px 0 120px}
+.final h2{font-size:clamp(2.4rem,8vw,6rem);background:linear-gradient(90deg,var(--teal),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+table{width:100%;border-collapse:collapse;margin-top:30px;border-radius:18px;overflow:hidden}
+td,th{padding:12px 16px;border-bottom:1px solid var(--line);text-align:right}
+th{background:rgba(255,180,84,.14);color:var(--amber)}
+.pt{margin-top:30px;border-right:4px solid var(--teal);padding:16px 22px;background:linear-gradient(270deg,rgba(61,224,208,.1),transparent);border-radius:14px}
+.pt b{color:var(--teal)}
+footer{text-align:center;color:var(--mute);padding:30px;font-size:.85rem;position:relative;z-index:1}
+@media(max-width:820px){
+ #nav{display:none}
+ .panel{grid-template-columns:1fr;gap:6px;padding:0 20px}
+ .scene{height:380vh}
+ .steps{min-height:230px}
+ svg.bone{max-height:44vh}
+ .stick{align-items:flex-start;padding-top:70px}
+ #hero .stick,#micro .stick{align-items:center;padding-top:0}
+ .compare{grid-template-columns:1fr}
+ .tl{grid-template-columns:96px 1fr;gap:14px}.tl::before{right:46px}
+ .badge{left:4%;top:12%;font-size:.7rem}
+ #micro .shade{background:linear-gradient(0deg,rgba(7,9,13,.95) 25%,rgba(7,9,13,.4))}
+ #micro .stick{align-items:flex-end;padding-bottom:70px}
+ .hs{height:420vh}
+ #lattice{max-height:38vh}
+ .cap{bottom:20%}
+}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="dust"></canvas>
+<nav id="nav"></nav>
+
+<!-- 0 HERO -->
+<section id="hero" class="scene" data-n="4" data-title="Intro">
+ <div class="stick">
+  <div class="bg"></div><div class="shade"></div>
+  <div class="inner">
+   <div class="sub">OSTEOLOGY · PHYSICAL THERAPY</div>
+   <h1>العضم</h1>
+   <div class="ar">الرحلة من الـ <span class="en">Cell</span> لحد الـ <span class="en">Skeleton</span></div>
+  </div>
+  <div class="cap" data-s="1">ده مش <b>سقالة</b> ميتة. ده <b>عضو حي</b> بيتبني ويتهدم ويتجدد طول عمرك.</div>
+  <div class="cap" data-s="2">الجسم فيه <b class="en">206</b> عضمة، و<span class="en">Femur</span> أطولهم وأقواهم.</div>
+  <div class="cap" data-s="3">يلا ننزل جوّه العضمة ونشوف إيه اللي بيحصل 👇</div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+ </div>
+</section>
+
+<!-- 1 FUNCTIONS -->
+<section id="functions" class="pad" data-title="Functions">
+ <div class="wrap">
+  <span class="kicker reveal">01 / FUNCTIONS</span>
+  <h2 class="reveal d1">العضم بيعمل <span class="en">5</span> وظايف مش وظيفة واحدة</h2>
+  <p class="lead reveal d2">كتير فاكرين العضم مجرد حاجة بتسند الجسم. الحقيقة إنه مصنع ومخزن ودرع في نفس الوقت.</p>
+  <div class="grid g5">
+   <div class="card reveal d1"><span class="ic">🏛️</span><h3>Support</h3><p>إطار الجسم ونقطة تثبيت للعضلات.</p></div>
+   <div class="card reveal d2"><span class="ic">🛡️</span><h3>Protection</h3><p>الجمجمة للمخ، والقفص الصدري للقلب والرئة.</p></div>
+   <div class="card reveal d3"><span class="ic">🦾</span><h3>Movement</h3><p>العضم هو الرافعة <span class="en">Lever</span> والمفصل هو نقطة الارتكاز.</p></div>
+   <div class="card reveal d4"><span class="ic">🧂</span><h3>Mineral storage</h3><p>مخزن الكالسيوم <span class="en">Ca</span> والفوسفور <span class="en">P</span>.</p></div>
+   <div class="card reveal d5"><span class="ic">🩸</span><h3>Hematopoiesis</h3><p>الـ <span class="en">Red marrow</span> بيصنع خلايا الدم.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 COMPOSITION -->
+<section id="composition" class="pad" data-title="Composition">
+ <div class="wrap">
+  <span class="kicker reveal">02 / COMPOSITION</span>
+  <h2 class="reveal d1">العضمة مصنوعة من إيه؟</h2>
+  <p class="lead reveal d2">فكّر في الخرسانة المسلحة: الحديد بيدّي مرونة، والأسمنت بيدّي صلابة. العضم نفس الفكرة بالظبط.</p>
+  <div class="bars" id="bars">
+   <div class="bar reveal"><i data-w="65"></i><span><b>معادن <span style="font-weight:600">(Hydroxyapatite)</span></b><em>~65%</em></span></div>
+   <div class="bar t reveal d1"><i data-w="25"></i><span><b>عضوي (Collagen type I)</b><em>~25%</em></span></div>
+   <div class="bar w reveal d2"><i data-w="10"></i><span><b>ميه</b><em>~10%</em></span></div>
+  </div>
+  <div class="grid g2">
+   <div class="card reveal"><h3>المعادن = الصلابة</h3><p>الـ <span class="en">Hydroxyapatite</span> (كالسيوم وفوسفات) بيقاوم الضغط <span class="en">Compression</span>. من غيره العضمة تبقى زي المطاط.</p></div>
+   <div class="card reveal d1"><h3>الكولاجين = المرونة</h3><p>الكولاجين بيقاوم الشد <span class="en">Tension</span> ويمنع الكسر المفاجئ. من غيره العضمة تبقى زي الطباشير.</p></div>
+  </div>
+  <p class="lead reveal" style="margin-top:50px">الأرقام تقريبية وبتختلف بالسن والعضمة. وفي العضم أربع خلايا لازم تحفظها:</p>
+  <div class="grid g3">
+   <div class="card reveal"><small>BUILDER</small><h3>Osteoblast</h3><p>بتبني العضم وتفرز الـ <span class="en">Osteoid</span> (الكولاجين اللي بيتمعدن بعدين).</p></div>
+   <div class="card reveal d1"><small>SENSOR</small><h3>Osteocyte</h3><p>أنضج خلية، محبوسة في <span class="en">Lacuna</span>. بتحس بالحمل الميكانيكي وتبعت إشارات للباقيين.</p></div>
+   <div class="card reveal d2"><small>DEMOLITION</small><h3>Osteoclast</h3><p>خلية كبيرة متعددة الأنوية بتهدم العضم القديم <span class="en">Resorption</span>. أصلها من خلايا الدم (<span class="en">Monocyte lineage</span>).</p></div>
+  </div>
+  <p class="lead reveal" style="margin-top:22px">وبرضه موجودة <span class="en">Osteoprogenitor cells</span>: خلايا جذعية في الـ <span class="en">Periosteum</span> والـ <span class="en">Endosteum</span> بتتحول لـ <span class="en">Osteoblasts</span> وقت الحاجة.</p>
+ </div>
+</section>
+
+<!-- 3 ANATOMY SCENE -->
+<section id="anatomy" class="scene" data-n="6" data-title="Anatomy" style="background:radial-gradient(ellipse at 70% 50%,#14100b,#07090d)">
+ <div class="stick">
+  <div class="panel">
+   <div class="steps">
+    <div class="step" data-s="0"><div class="tag">01 · EPIPHYSIS</div><h3>الـ <span class="en">Epiphysis</span></h3><p>طرف العضمة المنفوخ. جواه <span class="en">Spongy bone</span> وبرّاه طبقة رفيعة من <span class="en">Compact bone</span>. وده اللي بيكوّن المفصل مع العضمة التانية.</p></div>
+    <div class="step" data-s="1"><div class="tag">02 · DIAPHYSIS</div><h3>الـ <span class="en">Diaphysis</span></h3><p>جسم العضمة (الـ <span class="en">Shaft</span>). جدار سميك من <span class="en">Compact bone</span> بيدّي الصلابة وبيتحمل الانحناء.</p></div>
+    <div class="step" data-s="2"><div class="tag">03 · METAPHYSIS + GROWTH PLATE</div><h3>الـ <span class="en">Metaphysis</span> والـ <span class="en">Epiphyseal plate</span></h3><p>المنطقة اللي بين الاتنين. فيها غضروف النمو اللي بيطوّل العضمة عند الأطفال، وبعد البلوغ بيتقفل ويبقى <span class="en">Epiphyseal line</span>. وده أضعف نقطة في عضم الطفل.</p></div>
+    <div class="step" data-s="3"><div class="tag">04 · ARTICULAR CARTILAGE</div><h3><span class="en">Articular cartilage</span></h3><p>غضروف هيالين أملس على سطح المفصل. بيقلل الاحتكاك ويمتص الصدمات. ملوش أوعية دموية، علشان كده بيتصلح ببطء شديد.</p></div>
+    <div class="step" data-s="4"><div class="tag">05 · PERIOSTEUM</div><h3>الـ <span class="en">Periosteum</span></h3><p>غشاء ليفي بيغطي العضمة من برّه (ما عدا المفاصل). فيه أعصاب ودم كتير، علشان كده كسر العضم بيوجع جامد. وهو اللي بيبني الـ <span class="en">Callus</span> وقت الكسر. والأوتار بتتثبت فيه.</p></div>
+    <div class="step" data-s="5"><div class="tag">06 · MEDULLARY CAVITY</div><h3>الـ <span class="en">Medullary cavity</span> والـ <span class="en">Endosteum</span></h3><p>التجويف اللي في النص فيه نخاع العضم <span class="en">Bone marrow</span>. والـ <span class="en">Endosteum</span> هو الغشاء الرفيع اللي بيبطّنه.</p></div>
+   </div>
+   <svg class="bone" id="abone" viewBox="0 0 400 700" aria-label="Long bone anatomy">
+    <defs>
+     <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#cdbb9f"/><stop offset=".5" stop-color="#f3e8d4"/><stop offset="1" stop-color="#b9a688"/></linearGradient>
+     <pattern id="sp" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 7 H14 M7 0 V14" stroke="#9a8363" stroke-width="2" opacity=".75"/><circle cx="7" cy="7" r="2.4" fill="#9a8363"/></pattern>
+     <clipPath id="cp"><path id="outline" d="M120 80 C120 30 280 30 280 80 C280 120 240 140 235 170 L235 530 C240 560 280 580 280 620 C280 670 120 670 120 620 C120 580 160 560 165 530 L165 170 C160 140 120 120 120 80Z"/></clipPath>
+    </defs>
+    <path d="M120 80 C120 30 280 30 280 80 C280 120 240 140 235 170 L235 530 C240 560 280 580 280 620 C280 670 120 670 120 620 C120 580 160 560 165 530 L165 170 C160 140 120 120 120 80Z" fill="url(#gb)"/>
+    <g clip-path="url(#cp)">
+     <rect x="100" y="30" width="200" height="130" fill="url(#sp)"/>
+     <rect x="100" y="540" width="200" height="140" fill="url(#sp)"/>
+     <rect x="180" y="165" width="40" height="370" fill="#6e3f17"/>
+     <rect x="180" y="165" width="40" height="370" fill="url(#sp)" opacity=".0"/>
+    </g>
+    <!-- highlights -->
+    <g id="hl0" class="hl"><path d="M120 80 C120 30 280 30 280 80 C280 120 240 140 235 170 L165 170 C160 140 120 120 120 80Z" fill="rgba(255,180,84,.38)" stroke="#ffb454" stroke-width="3"/><path d="M120 620 C120 580 160 560 165 530 L235 530 C240 560 280 580 280 620 C280 670 120 670 120 620Z" fill="rgba(255,180,84,.38)" stroke="#ffb454" stroke-width="3"/></g>
+    <g id="hl1" class="hl"><rect x="165" y="170" width="70" height="360" fill="rgba(255,180,84,.34)" stroke="#ffb454" stroke-width="3"/></g>
+    <g id="hl2" class="hl"><rect x="150" y="130" width="100" height="40" fill="rgba(61,224,208,.28)"/><rect x="150" y="530" width="100" height="40" fill="rgba(61,224,208,.28)"/><path d="M130 150 H270 M130 550 H270" stroke="#3de0d0" stroke-width="4" stroke-dasharray="8 6"/></g>
+    <g id="hl3" class="hl"><path d="M128 66 C130 38 270 38 272 66" stroke="#3de0d0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M128 634 C130 662 270 662 272 634" stroke="#3de0d0" stroke-width="12" fill="none" stroke-linecap="round"/></g>
+    <g id="hl4" class="hl"><path d="M120 80 C120 30 280 30 280 80 C280 120 240 140 235 170 L235 530 C240 560 280 580 280 620 C280 670 120 670 120 620 C120 580 160 560 165 530 L165 170 C160 140 120 120 120 80Z" fill="none" stroke="#ff6b6b" stroke-width="7" stroke-dasharray="3 7" stroke-linecap="round"/></g>
+    <g id="hl5" class="hl"><rect x="180" y="165" width="40" height="370" fill="rgba(255,180,84,.55)" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/></g>
+    <!-- labels -->
+    <g direction="ltr">
+     <line class="ln" id="l0" x1="120" y1="85" x2="30" y2="85"/><text class="lab" id="t0" x="2" y="78">Epiphysis</text>
+     <line class="ln" id="l1" x1="165" y1="350" x2="30" y2="350"/><text class="lab" id="t1" x="2" y="343">Diaphysis</text>
+     <line class="ln" id="l2" x1="140" y1="150" x2="30" y2="150"/><text class="lab" id="t2" x="2" y="143">Epiphyseal plate</text>
+     <line class="ln" id="l3" x1="270" y1="52" x2="370" y2="40"/><text class="lab" id="t3" x="268" y="30">Articular cartilage</text>
+     <line class="ln" id="l4" x1="235" y1="260" x2="340" y2="260"/><text class="lab" id="t4" x="300" y="252">Periosteum</text>
+     <line class="ln" id="l5" x1="200" y1="450" x2="340" y2="450"/><text class="lab" id="t5" x="246" y="442">Medullary cavity</text>
+    </g>
+   </svg>
+  </div>
+  <div class="dots"></div>
+ </div>
+</section>
+
+<!-- 4 MICRO SCENE -->
+<section id="micro" class="scene" data-n="5" data-title="Compact vs Spongy">
+ <div class="stick">
+  <div class="bg"></div><div class="shade"></div>
+  <div class="badge">MICROSCOPIC VIEW</div>
+  <div class="mic-wrap">
+   <div class="steps">
+    <div class="step" data-s="0"><div class="tag">COMPACT BONE · CORTICAL</div><h3>العظم الكثيف <span class="en">Cortical</span></h3><p>حوالي <span class="en">80%</span> من كتلة الهيكل. طبقة صلبة ملساء بتدّي العضمة قوتها في الانحناء والالتواء.</p></div>
+    <div class="step" data-s="1"><div class="tag">OSTEON · HAVERSIAN SYSTEM</div><h3>الـ <span class="en">Osteon</span></h3><p>الوحدة الأساسية في الـ <span class="en">Compact bone</span>: حلقات متداخلة من <span class="en">Lamellae</span> حوالين قناة مركزية اسمها <span class="en">Haversian canal</span> فيها أوعية وأعصاب. تخيّلها جذع شجرة بحلقاتها.</p></div>
+    <div class="step" data-s="2"><div class="tag">CANALS · LACUNAE · CANALICULI</div><h3>شبكة الاتصالات</h3><p>الـ <span class="en">Osteocytes</span> قاعدين في <span class="en">Lacunae</span> بين الطبقات، ومتوصلين ببعض عن طريق قنوات صغيرة <span class="en">Canaliculi</span>. وقنوات <span class="en">Volkmann's canals</span> بتوصل الـ <span class="en">Osteons</span> ببعض وبالـ <span class="en">Periosteum</span>.</p></div>
+    <div class="step" data-s="3"><div class="tag">SPONGY BONE · CANCELLOUS</div><h3>العظم الإسفنجي <span class="en">Trabecular</span></h3><p>شبكة من العوارض الرفيعة <span class="en">Trabeculae</span> وبينها نخاع. خفيف، ومنظّم على خطوط الضغط. موجود في أطراف العضم الطويل وجوه الفقرات والحوض.</p></div>
+    <div class="step" data-s="4"><div class="tag">WOLFF'S LAW</div><h3>قانون <span class="en">Wolff</span></h3><p>العضم بيتشكّل حسب الحمل اللي عليه: لو زوّدت الحمل بيتقوّى، ولو شيلته بيضعف. وده أساس شغلك كأخصائي <span class="en">PT</span>: الحركة والتحميل التدريجي بيعالجوا العضم.</p></div>
+   </div>
+  </div>
+  <div class="dots"></div>
+ </div>
+</section>
+
+<section id="compare" class="pad" data-title="Compare">
+ <div class="wrap">
+  <h2 class="reveal">لخّصها في جدول</h2>
+  <table class="reveal d1">
+   <tr><th></th><th><span class="en" style="color:var(--amber)">Compact (Cortical)</span></th><th><span class="en" style="color:var(--amber)">Spongy (Trabecular)</span></th></tr>
+   <tr><td>الشكل</td><td>كثيف وأملس</td><td>شبكة من عوارض وفراغات</td></tr>
+   <tr><td>الموقع</td><td>جسم العضم <span class="en">Diaphysis</span> والسطح الخارجي</td><td>الـ <span class="en">Epiphysis</span> والفقرات والحوض</td></tr>
+   <tr><td>الوحدة</td><td><span class="en">Osteon</span></td><td><span class="en">Trabeculae</span></td></tr>
+   <tr><td>الوظيفة</td><td>قوة وحماية</td><td>امتصاص الصدمات ومكان للنخاع</td></tr>
+   <tr><td>معدل التجدد</td><td>أبطأ</td><td>أسرع (سطح أكبر)، علشان كده بيتأثر بالـ <span class="en">Osteoporosis</span> بدري</td></tr>
+  </table>
+  <div class="pt reveal"><b>PT note:</b> الفقرات والحوض وعنق الفخذ غنية بالـ <span class="en">Spongy bone</span>. ولهذا أول أماكن تحس بترقق العضم.</div>
+ </div>
+</section>
+
+<!-- 5 BONE TYPES horizontal -->
+<section id="types" class="hs" data-title="Bone types">
+ <div class="stick" style="flex-direction:column;justify-content:center">
+  <div class="head"><span class="kicker" style="text-align:center">05 / CLASSIFICATION</span><h2>أنواع العضم حسب الشكل</h2><p class="lead" style="margin:auto">اتحرك لتحت وشوف الكروت بتمشي 👉</p></div>
+  <div class="track" style="margin-top:110px">
+   <div class="card"><span class="big">01</span><span class="sil">🦴</span><small>LONG</small><h3>Long bones</h3><p>الطول أكبر من العرض. رافعات للحركة. مثال: <span class="en">Femur, Humerus, Tibia</span>. فيها <span class="en">Diaphysis + 2 Epiphyses</span>.</p></div>
+   <div class="card"><span class="big">02</span><span class="sil">🎲</span><small>SHORT</small><h3>Short bones</h3><p>شبه المكعب. ثبات وحركة محدودة. مثال: <span class="en">Carpals, Tarsals</span>. معظمها <span class="en">Spongy</span> بقشرة رفيعة.</p></div>
+   <div class="card"><span class="big">03</span><span class="sil">🛡️</span><small>FLAT</small><h3>Flat bones</h3><p>رفيعة ومسطحة. حماية ومساحة لتثبيت العضلات. مثال: <span class="en">Skull, Scapula, Sternum, Ribs</span>.</p></div>
+   <div class="card"><span class="big">04</span><span class="sil">🧩</span><small>IRREGULAR</small><h3>Irregular bones</h3><p>شكل معقد ما ينفعش يتصنف. مثال: <span class="en">Vertebrae, Sacrum, Pelvis</span>.</p></div>
+   <div class="card"><span class="big">05</span><span class="sil">🌰</span><small>SESAMOID</small><h3>Sesamoid bones</h3><p>عضم صغير جوه وتر. بيزود الـ <span class="en">Leverage</span> ويحمي الوتر. مثال: <span class="en">Patella</span> (أكبرهم).</p></div>
+   <div class="card"><span class="big">06</span><span class="sil">💀</span><small>THE COUNT</small><h3>206 عضمة</h3><p><span class="en">Axial skeleton: 80</span> (جمجمة، عمود فقري، قفص صدري). <span class="en">Appendicular: 126</span> (الأطراف والحزام). والمولود عنده حوالي 270 أو أكتر وبتلتحم مع الوقت.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 MARROW -->
+<section id="marrow" class="pad" data-title="Marrow">
+ <div class="wrap">
+  <span class="kicker reveal">06 / BONE MARROW</span>
+  <h2 class="reveal d1">النخاع: مصنع الدم</h2>
+  <div class="grid g2">
+   <div class="card reveal" style="border-color:#ff6b6b55"><span class="ic">🔴</span><h3>Red marrow</h3><p>نشيط، بيصنع <span class="en">RBCs, WBCs, Platelets</span>. عند الطفل في معظم العضم. وعند البالغ بيفضل في الـ <span class="en">Vertebrae, Ribs, Sternum, Pelvis</span> وأعلى الـ <span class="en">Femur</span> والـ <span class="en">Humerus</span>.</p></div>
+   <div class="card reveal d1" style="border-color:#ffb45455"><span class="ic">🟡</span><h3>Yellow marrow</h3><p>دهون في معظم تجاويف الأطراف عند البالغ. مخزن طاقة، ويقدر يرجع أحمر لو الجسم احتاج (زي نزيف شديد).</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 OSSIFICATION SCENE -->
+<section id="ossification" class="scene" data-n="5" data-title="Ossification" style="background:linear-gradient(160deg,#08120f,#07090d 60%)">
+ <div class="stick">
+  <div class="panel">
+   <div class="steps">
+    <div class="step" data-s="0"><div class="tag">STEP 1 · CARTILAGE MODEL</div><h3>نموذج غضروفي</h3><p>الـ <span class="en">Endochondral ossification</span> (طريقة تكوّن معظم عضم الجسم) بتبدأ بنموذج من <span class="en">Hyaline cartilage</span> على شكل العضمة المستقبلية. وده بيحصل في الجنين.</p></div>
+    <div class="step" data-s="1"><div class="tag">STEP 2 · BONE COLLAR</div><h3>الـ <span class="en">Bone collar</span></h3><p>الـ <span class="en">Perichondrium</span> بيتحول لـ <span class="en">Periosteum</span> وبيبني طوق عضم حوالين نص الجسم. بداية الـ <span class="en">Primary ossification center</span>.</p></div>
+    <div class="step" data-s="2"><div class="tag">STEP 3 · PRIMARY CENTER</div><h3>التجويف يتفتح</h3><p>الغضروف جوه بيتكلس وبيتبدل بعضم إسفنجي، والـ <span class="en">Osteoclasts</span> بيفتحوا الـ <span class="en">Medullary cavity</span>. وده بيحصل قبل الولادة.</p></div>
+    <div class="step" data-s="3"><div class="tag">STEP 4 · SECONDARY CENTERS</div><h3>مراكز الأطراف</h3><p>بعد الولادة (أغلبها في الطفولة) بتظهر <span class="en">Secondary ossification centers</span> في الـ <span class="en">Epiphyses</span>. ويفضل الغضروف بس على سطح المفصل وفي الـ <span class="en">Epiphyseal plate</span>.</p></div>
+    <div class="step" data-s="4"><div class="tag">STEP 5 · GROWTH ENDS</div><h3>قفل الـ <span class="en">Growth plate</span></h3><p>بين المراهقة وأوائل العشرينات (بيختلف من عضمة لعضمة) الـ <span class="en">Plate</span> بيتحول لعضم ويبقى <span class="en">Epiphyseal line</span>، والطول يثبت.</p></div>
+   </div>
+   <svg class="bone oss" id="oss" data-st="0" viewBox="0 0 300 700">
+    <rect class="cart" x="105" y="40" width="90" height="620" rx="42"/>
+    <rect class="bn" x="105" y="150" width="90" height="400" rx="6"/>
+    <rect class="cav" x="130" y="190" width="40" height="320"/>
+    <circle class="sec" cx="150" cy="95" r="42" style="fill:#efe3cf"/>
+    <circle class="sec" cx="150" cy="605" r="42" style="fill:#efe3cf"/>
+    <path class="cap2" d="M110 60 C130 36 170 36 190 60" stroke="none"/>
+    <path class="pl" d="M105 140 H195 M105 560 H195" fill="none"/>
+    <rect x="105" y="40" width="90" height="620" rx="42" fill="none" stroke="#3de0d0" stroke-width="2" opacity=".55"/>
+   </svg>
+  </div>
+  <div class="dots"></div>
+ </div>
+</section>
+
+<section id="intramem" class="pad" data-title="Intramembranous">
+ <div class="wrap">
+  <h2 class="reveal"><span class="en">Intramembranous</span> ossification</h2>
+  <p class="lead reveal d1">الطريقة التانية: العضم بيتكوّن مباشرة من نسيج ضام غشائي من غير نموذج غضروفي. بتكوّن عضم الجمجمة المسطح، وعظم الفك <span class="en">Mandible</span>، وأغلب الـ <span class="en">Clavicle</span>.</p>
+  <div class="pt reveal d2"><b>مقارنة سريعة:</b> <span class="en">Endochondral</span> = عضم يتبني على غضروف (الأطراف). <span class="en">Intramembranous</span> = عضم يتبني على غشاء (الجمجمة). وفي الاتنين النتيجة عضم ناضج.</div>
+ </div>
+</section>
+
+<!-- 8 REMODELING -->
+<section id="remodel" class="pad" data-title="Remodeling">
+ <div class="wrap" style="text-align:center">
+  <span class="kicker reveal">08 / REMODELING</span>
+  <h2 class="reveal d1">العضم بيتجدد طول الوقت</h2>
+  <p class="lead reveal d2" style="margin:auto">فريق هدم وفريق بناء شغالين بالتناوب. الهيكل كله بيتجدد تقريبا كل 10 سنين.</p>
+  <div class="cycle" id="cycle">
+   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/><circle id="ringp" cx="50" cy="50" r="36" fill="none" stroke="#ffb454" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 50 50)"/></svg>
+   <div class="node" style="top:-2%;left:35%">1<br><span class="en" style="font-size:.8rem">Activation</span></div>
+   <div class="node" style="top:25%;left:70%">2<br><span class="en" style="font-size:.8rem">Resorption</span></div>
+   <div class="node" style="top:62%;left:57%">3<br><span class="en" style="font-size:.8rem">Reversal</span></div>
+   <div class="node" style="top:62%;left:13%">4<br><span class="en" style="font-size:.8rem">Formation</span></div>
+   <div class="node" style="top:25%;left:0%">5<br><span class="en" style="font-size:.8rem">Quiescence</span></div>
+   <div class="mid" id="cyc-txt">اضغط أو استنى</div>
+  </div>
+  <div class="grid g3" style="text-align:right">
+   <div class="card reveal"><h3>Osteoclasts</h3><p>بيهدموا العضم القديم أو التالف (<span class="en">Resorption</span>) ويسيبوا حفرة.</p></div>
+   <div class="card reveal d1"><h3>Osteoblasts</h3><p>بيملوا الحفرة بعضم جديد (<span class="en">Formation</span>) وبعدين بيتحول بعضهم لـ <span class="en">Osteocytes</span>.</p></div>
+   <div class="card reveal d2"><h3>Mechanical load</h3><p>الحمل هو المايسترو. <span class="en">Wolff's law</span> + إشارات الـ <span class="en">Osteocytes</span> بتوجّه البناء ناحية الأماكن المضغوطة.</p></div>
+  </div>
+  <div class="pt reveal" style="text-align:right"><b>PT note:</b> أقصى كتلة عضمية <span class="en">Peak bone mass</span> بتتكوّن غالبا لحد أواخر العشرينات. بعدها التوازن بيميل ناحية الفقد ببطء، والتمرين بالأوزان والمقاومة بيبطّئ الخسارة. وهرمونات زي <span class="en">Estrogen</span> و<span class="en">PTH</span> و<span class="en">Vitamin D</span> بتتحكم في الدورة.</div>
+ </div>
+</section>
+
+<!-- 9 FRACTURES -->
+<section id="fractures" class="pad" data-title="Fractures">
+ <div class="wrap">
+  <span class="kicker reveal">09 / FRACTURES</span>
+  <h2 class="reveal d1">الكسور: التصنيف يحدد العلاج</h2>
+  <div class="grid g5">
+   <div class="card fr reveal"><svg viewBox="0 0 90 150"><rect class="b" x="25" y="5" width="40" height="140" rx="8"/><line x1="18" y1="75" x2="72" y2="75"/></svg><h3>Transverse</h3><p>خط مستعرض. بقوة مباشرة.</p></div>
+   <div class="card fr reveal d1"><svg viewBox="0 0 90 150"><rect class="b" x="25" y="5" width="40" height="140" rx="8"/><line x1="20" y1="100" x2="70" y2="50"/></svg><h3>Oblique</h3><p>خط مائل. أقل ثباتا.</p></div>
+   <div class="card fr reveal d2"><svg viewBox="0 0 90 150"><rect class="b" x="25" y="5" width="40" height="140" rx="8"/><polyline points="22,115 68,95 22,75 68,55 22,35"/></svg><h3>Spiral</h3><p>التواء. شائع في الرياضة.</p></div>
+   <div class="card fr reveal d3"><svg viewBox="0 0 90 150"><rect class="b" x="25" y="5" width="40" height="140" rx="8"/><polyline points="20,60 45,80 70,55"/><polyline points="45,80 30,105"/><polyline points="45,80 62,108"/></svg><h3>Comminuted</h3><p>أكتر من قطعتين. عنيف.</p></div>
+   <div class="card fr reveal d4"><svg viewBox="0 0 90 150"><rect class="b" x="25" y="5" width="40" height="140" rx="8"/><path d="M65 70 L40 78"/></svg><h3>Greenstick</h3><p>كسر ناقص. عند الأطفال (عضمهم مرن).</p></div>
+  </div>
+  <div class="grid g3">
+   <div class="card reveal"><h3>Compression</h3><p>الفقرة بتتهرس. شائع مع <span class="en">Osteoporosis</span>.</p></div>
+   <div class="card reveal d1"><h3>Avulsion</h3><p>الوتر أو الرباط بيشد قطعة عضم معاه.</p></div>
+   <div class="card reveal d2"><h3>Stress fracture</h3><p>شرخ دقيق من حمل متكرر (العدائين، المجندين). الألم بيزيد مع الحمل ويهدى بالراحة.</p></div>
+  </div>
+  <div class="pt reveal"><b>Open vs Closed:</b> الـ <span class="en">Open (compound)</span> الجلد مفتوح والعضم ممكن يتعرض للهواء: خطر عدوى أعلى. و عند الأطفال خلّي بالك من كسور الـ <span class="en">Growth plate</span> (تصنيف <span class="en">Salter-Harris</span>) لأنها ممكن تأثر على النمو.</div>
+ </div>
+</section>
+
+<!-- 10 HEALING -->
+<section id="healing" class="pad" data-title="Healing">
+ <div class="wrap">
+  <span class="kicker reveal">10 / FRACTURE HEALING</span>
+  <h2 class="reveal d1">إزاي العضمة بتلحم نفسها؟</h2>
+  <p class="lead reveal d2">العضم من الأنسجة القليلة اللي بتتصلح بنسيج عضم حقيقي مش بنسيج ندبي. التوقيتات تقريبية وبتتغير حسب العمر والعضمة والتثبيت.</p>
+  <div class="timeline">
+   <div class="tl reveal"><div class="t">DAYS 1–5</div><div><h3>1. <span class="en">Hematoma &amp; Inflammation</span></h3><p>نزيف يكوّن جلطة حوالين الكسر وخلايا التهابية تنضّف المكان. وجع وورم وسخونة. هنا هدفك: حماية وتقليل الورم.</p></div></div>
+   <div class="tl reveal"><div class="t">WEEK 1–3</div><div><h3>2. <span class="en">Soft callus</span></h3><p>غضروف وكولاجين بيربطوا الأطراف. العضمة لسه ضعيفة وبتتحرك ممكن.</p></div></div>
+   <div class="tl reveal"><div class="t">WEEK 3–12</div><div><h3>3. <span class="en">Hard callus</span></h3><p>الـ <span class="en">Osteoblasts</span> بتحوّل الـ <span class="en">Soft callus</span> لعضم منسوج. بيظهر على الأشعة، وده بداية التحميل التدريجي حسب تعليمات الجراح.</p></div></div>
+   <div class="tl reveal"><div class="t">MONTHS–YEARS</div><div><h3>4. <span class="en">Remodeling</span></h3><p>العضم المنسوج بيتحول لعضم منتظم، والشكل بيرجع قريب من الأصل حسب الحمل (<span class="en">Wolff's law</span>).</p></div></div>
+  </div>
+  <div class="grid g3">
+   <div class="card reveal"><h3>Delayed union</h3><p>الالتحام أبطأ من المتوقع.</p></div>
+   <div class="card reveal d1"><h3>Nonunion</h3><p>الالتحام وقف تماما. من الأسباب: عدم الثبات، ضعف التروية، التدخين، السكر، العدوى.</p></div>
+   <div class="card reveal d2"><h3>Malunion</h3><p>اتحام في وضع غلط (زاوية أو دوران).</p></div>
+  </div>
+  <div class="pt reveal"><b>PT note:</b> أثناء التثبيت: حافظ على حركة المفاصل اللي حوالين الكسر، وقوّي العضلات اللي مش مشمولة. بعد إذن الجراح: <span class="en">Progressive loading</span> علشان العضم يتقوى. واسأل دايما عن <span class="en">Weight-bearing status</span> (NWB / PWB / WBAT / FWB).</div>
+ </div>
+</section>
+
+<!-- 11 OSTEOPOROSIS SCENE -->
+<section id="osteo" class="scene" data-n="4" data-title="Osteoporosis">
+ <div class="stick">
+  <div class="panel">
+   <div>
+    <span class="kicker" style="text-align:right">11 / OSTEOPOROSIS</span>
+    <h2 style="font-size:clamp(1.8rem,4.5vw,3.2rem)">شوف العضم وهو بيضعف</h2>
+    <div class="score" id="score">0.0</div>
+    <span class="state" id="state">NORMAL</span>
+    <div class="steps" style="min-height:190px;margin-top:14px">
+     <div class="step" data-s="0"><p>الـ <span class="en">Osteoporosis</span> مرض بيقلل كتلة العضم ويخرّب تركيب الـ <span class="en">Trabeculae</span>. العضم بيبقى هش وممكن يتكسر من سقطة بسيطة.</p></div>
+     <div class="step" data-s="1"><p>التشخيص بفحص <span class="en">DXA scan</span>. الـ <span class="en">T-score</span> من <span class="en">-1</span> لـ <span class="en">-2.5</span> يعني <span class="en">Osteopenia</span>.</p></div>
+     <div class="step" data-s="2"><p><span class="en">T-score ≤ -2.5</span> يعني <span class="en">Osteoporosis</span> (تعريف WHO). وأي كسر هشاشة في الحوض أو الفقرة بيعتبر تشخيص برضه.</p></div>
+     <div class="step" data-s="3"><p>أكتر الأماكن إصابة: <span class="en">Vertebrae (compression)</span> و<span class="en">Proximal femur (hip)</span> و<span class="en">Distal radius (Colles)</span>.</p></div>
+    </div>
+   </div>
+   <svg id="lattice" viewBox="0 0 400 400"></svg>
+  </div>
+  <div class="dots"></div>
+ </div>
+</section>
+
+<section id="osteo2" class="pad" data-title="Risk &amp; PT">
+ <div class="wrap">
+  <div class="grid g2">
+   <div class="card reveal"><h3>عوامل الخطر</h3><ul style="margin:8px 22px 0 0;color:#d6cebf"><li>السن والنساء بعد انقطاع الطمث (نقص <span class="en">Estrogen</span>)</li><li>تاريخ عائلي، نحافة، قلة <span class="en">Vitamin D</span> وكالسيوم</li><li>قلة الحركة، تدخين، كحول</li><li>أدوية زي <span class="en">Corticosteroids</span> لفترة طويلة</li></ul></div>
+   <div class="card reveal d1"><h3>دور الـ PT</h3><ul style="margin:8px 22px 0 0;color:#d6cebf"><li><span class="en">Weight-bearing</span> و<span class="en">Resistance training</span> تدريجي</li><li>تمارين <span class="en">Balance</span> ومنع السقوط <span class="en">Fall prevention</span></li><li>تصحيح الوضعية <span class="en">Posture</span> وتقوية عضلات الظهر الباسطة</li><li>مع الترقق الشديد: تجنّب الانحناء الأمامي المحمّل والالتواء العنيف للعمود الفقري</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 JOINTS -->
+<section id="joints" class="pad" data-title="Joints">
+ <div class="wrap">
+  <span class="kicker reveal">12 / JOINTS</span>
+  <h2 class="reveal d1">المفاصل: العضم بيقابل العضم</h2>
+  <div class="grid g3">
+   <div class="card reveal"><small>FIBROUS</small><h3>ثابتة</h3><p>نسيج ليفي. حركة قليلة أو معدومة. مثال: <span class="en">Sutures</span> الجمجمة.</p></div>
+   <div class="card reveal d1"><small>CARTILAGINOUS</small><h3>غضروفية</h3><p>حركة محدودة. مثال: <span class="en">Pubic symphysis</span> والـ <span class="en">Intervertebral discs</span>.</p></div>
+   <div class="card reveal d2"><small>SYNOVIAL</small><h3>زلالية</h3><p>أكتر حرية. عندها <span class="en">Capsule, Synovial fluid, Articular cartilage</span>. وأهم نوع في شغلك.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px">
+   <div class="card reveal"><h3>Hinge</h3><p>حركة في مستوى واحد. <span class="en">Elbow, Knee</span> (تقريبا)</p></div>
+   <div class="card reveal d1"><h3>Ball &amp; Socket</h3><p>كل الاتجاهات. <span class="en">Hip, Shoulder</span></p></div>
+   <div class="card reveal d2"><h3>Pivot</h3><p>دوران. <span class="en">Atlantoaxial (C1-C2)</span></p></div>
+   <div class="card reveal"><h3>Saddle</h3><p>سرج. <span class="en">1st CMC (thumb)</span></p></div>
+   <div class="card reveal d1"><h3>Plane (Gliding)</h3><p>انزلاق. <span class="en">Intercarpal</span></p></div>
+   <div class="card reveal d2"><h3>Condyloid</h3><p>حركة في مستويين. <span class="en">MCP, Wrist</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 QUIZ -->
+<section id="quiz" class="pad" data-title="Quiz">
+ <div class="wrap">
+  <span class="kicker reveal">13 / TEST YOURSELF</span>
+  <h2 class="reveal d1">اختبر نفسك</h2>
+  <div id="qs"></div>
+ </div>
+</section>
+
+<section id="end" class="final" data-title="End">
+ <div class="wrap reveal"><h2>العضم بيتبني بالحركة 💪</h2><p class="lead" style="margin:16px auto 0">وده بالظبط شغلك. بالتوفيق يا دكتور.</p></div>
+</section>
+<footer>Bone Science · Physical Therapy · Educational summary based on standard anatomy and physiology references</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+// nav dots
+const nav=$('#nav');
+$$('section[data-title]').forEach(s=>{if(!s.id)return;const a=document.createElement('a');a.href='#'+s.id;a.title=s.dataset.title;nav.appendChild(a)});
+// dots in scenes
+$$('.scene').forEach(s=>{const d=$('.dots',s);if(d){for(let i=0;i<+s.dataset.n;i++)d.appendChild(document.createElement('i'))}});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.closest('#bars')||e.target.id==='bars'){}}}),{threshold:.15});
+$$('.reveal').forEach(e=>io.observe(e));
+// bars
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('i',e.target).forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.4});
+bio.observe($('#bars'));
+// dust
+const cv=$('#dust'),cx=cv.getContext('2d');let W,H,pts=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,s:Math.random()*.4+.1,c:Math.random()>.5?'255,180,84':'61,224,208'}))}
+rs();addEventListener('resize',rs);
+let sy=0;
+(function dr(){cx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.y/60)*.2;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle=`rgba(${p.c},.7)`;cx.beginPath();cx.arc(p.x,(p.y-sy*p.s*.3+H*3)%H,p.r,0,7);cx.fill()});requestAnimationFrame(dr)})();
+// lattice
+const L=$('#lattice');let lines=[];
+(function(){const ns='http://www.w3.org/2000/svg';const cols=9,rows=9,pad=30,gx=(400-pad*2)/(cols-1),gy=(400-pad*2)/(rows-1);const N=[];
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)N.push({x:pad+c*gx+(Math.random()-.5)*gx*.5+(r%2?gx/2:0)*.0,y:pad+r*gy+(Math.random()-.5)*gy*.5});
+const idx=(r,c)=>r*cols+c;
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=N[idx(r,c)];[[0,1],[1,0],[1,1],[1,-1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(rr<rows&&cc>=0&&cc<cols&&Math.random()>.18){const b=N[idx(rr,cc)];const l=document.createElementNS(ns,'line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('stroke','#efe3cf');l.setAttribute('stroke-linecap','round');L.appendChild(l);lines.push({l,thr:Math.random()})}})}
+})();
+function lat(p){lines.forEach(o=>{const gone=o.thr<p*.85;const w=Math.max(.3,4.2*(1-p*.75));o.l.setAttribute('stroke-width',gone?0:w);o.l.setAttribute('opacity',gone?0:(1-p*.35))})}
+lat(0);
+// cycle
+const nodes=$$('.node'),ctx=['','الـ Osteoclasts بيتجمعوا على سطح العضم','بيهدموا العضم القديم ويعملوا حفرة','الخلايا بتجهز الحفرة للبناء','Osteoblasts بتبني Osteoid وتتمعدن','العضم هادي لحد الدورة الجاية'];
+let ci=-1;setInterval(()=>{ci=(ci+1)%5;nodes.forEach((n,i)=>n.classList.toggle('on',i===ci));$('#cyc-txt').textContent=ctx[ci+1];$('#ringp').style.strokeDashoffset=226*(1-(ci+1)/5);$('#ringp').style.transition='1s'},1800);
+// hs
+const hs=$('#types'),track=$('.track',hs);
+// scroll engine
+const bar=$('#bar'),scenes=$$('.scene'),secs=$$('section[data-title]');
+function upd(){
+ sy=scrollY;const vh=innerHeight;
+ bar.style.transform=`scaleX(${clamp(sy/(document.body.scrollHeight-vh))})`;
+ scenes.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=clamp(-r.top/(r.height-vh));s.style.setProperty('--p',p.toFixed(4));const n=+s.dataset.n;const i=Math.min(n-1,Math.floor(p*n*.9999));
+  if(s.dataset.i!=i){s.dataset.i=i;$$('.step',s).forEach(e=>e.classList.toggle('cur',+e.dataset.s===i));$$('.cap',s).forEach(e=>e.classList.toggle('on',+e.dataset.s===i));$$('.dots i',s).forEach((d,k)=>d.classList.toggle('on',k===i));
+   if(s.id==='anatomy')for(let k=0;k<6;k++){const on=k===i;$('#hl'+k).classList.toggle('on',on);$('#l'+k).classList.toggle('on',on);$('#t'+k).classList.toggle('on',on)}
+   if(s.id==='ossification')$('#oss').dataset.st=i;
+  }
+  if(s.id==='osteo'){const pp=clamp(p*1.15);lat(pp);const t=-(pp*3.2);$('#score').textContent=(t>-0.05?'0.0':t.toFixed(1));const st=$('#state');const lbl=t<=-2.5?['OSTEOPOROSIS','#ff6b6b','#2a0d0d']:t<=-1?['OSTEOPENIA','#ffb454','#2a1c08']:['NORMAL','#3de0d0','#082a27'];st.textContent=lbl[0];st.style.color=lbl[1];st.style.background=lbl[2];$('#score').style.color=lbl[1]}
+  if(s.id==='hero'){}
+ });
+ // horizontal
+ const r=hs.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=clamp(-r.top/(r.height-vh));const max=track.scrollWidth-innerWidth+60;track.style.transform=`translateX(${p*max}px)`}
+ let cur=null;secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<vh*.5&&r.bottom>vh*.5)cur=s.id});
+ $$('a',nav).forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
+// tilt cards
+$$('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.background=`radial-gradient(260px circle at ${e.clientX-r.left}px ${e.clientY-r.top}px,rgba(255,180,84,.14),rgba(255,255,255,.05))`}),c.addEventListener('pointerleave',()=>c.style.background=''));
+// quiz
+const Q=[
+['أنهي خلية بتهدم العضم؟',['Osteoblast','Osteocyte','Osteoclast','Osteoprogenitor'],2,'الـ Osteoclast متعددة الأنوية وبتعمل Resorption.'],
+['الوحدة الأساسية في الـ Compact bone اسمها؟',['Trabecula','Osteon','Lacuna','Callus'],1,'الـ Osteon = Haversian canal + Lamellae.'],
+['أي مرحلة من التئام الكسر بتظهر على الأشعة كـ Bridging عضمي؟',['Hematoma','Soft callus','Hard callus','Remodeling'],2,'الـ Hard callus (تقريبا من أسبوع 3 لـ 12).'],
+['T-score يساوي -2.8 معناه؟',['Normal','Osteopenia','Osteoporosis','Paget disease'],2,'T-score ≤ -2.5 = Osteoporosis حسب WHO.'],
+['العضم بيتقوى مع الحمل الميكانيكي. ده اسمه؟',['Wolff\'s law','Hooke\'s law','Starling law','Pascal law'],0,'Wolff\'s law: العضم بيتكيف مع الحمل.']];
+const qs=$('#qs');Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q reveal';d.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`+q[1].map((o,k)=>`<button class="opt" data-k="${k}"><span class="en" style="color:inherit">${o}</span></button>`).join('')+`<div class="note"></div>`;
+d.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||d.dataset.done)return;d.dataset.done=1;const k=+b.dataset.k;b.classList.add(k===q[2]?'ok':'no');if(k!==q[2])$$('.opt',d)[q[2]].classList.add('ok');const n=$('.note',d);n.style.display='block';n.textContent=(k===q[2]?'✅ صح. ':'❌ لا. ')+q[3]});qs.appendChild(d);io.observe(d)});
+</script>
+</body>
+</html>
