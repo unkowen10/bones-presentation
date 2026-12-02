@@ -97,10 +97,10 @@ svg.bone{width:100%;max-height:82vh;filter:drop-shadow(0 20px 50px rgba(0,0,0,.6
 /* horizontal shapes */
 .hs{height:380vh}
 .hs .track{display:flex;gap:26px;padding:0 8vw;will-change:transform;direction:ltr}
-.hs .card{direction:rtl;min-width:min(78vw,380px);height:min(60vh,430px);display:flex;flex-direction:column;justify-content:flex-end}
+.hs .card{direction:rtl;min-width:min(78vw,380px);height:min(46vh,380px);display:flex;flex-direction:column;justify-content:flex-end}
 .hs .card .big{position:absolute;top:10px;left:18px;font-size:6rem;opacity:.18;font-family:'Space Grotesk';direction:ltr;font-weight:700}
-.hs .card .sil{font-size:5rem;margin-bottom:auto;filter:drop-shadow(0 0 22px rgba(255,180,84,.35))}
-.hs .head{position:absolute;top:12vh;right:0;left:0;text-align:center;z-index:3}
+.hs .card .sil{font-size:4rem;margin-bottom:auto;filter:drop-shadow(0 0 22px rgba(255,180,84,.35))}
+.hs .head{position:absolute;top:5vh;right:0;left:0;text-align:center;z-index:3}
 /* ossification svg */
 svg.oss .cart{fill:rgba(61,224,208,.55);transition:.8s}
 svg.oss .bn{fill:#efe3cf;transition:.8s;opacity:0}
@@ -322,7 +322,7 @@ footer{text-align:center;color:var(--mute);padding:30px;font-size:.85rem;positio
 <section id="types" class="hs" data-title="Bone types">
  <div class="stick" style="flex-direction:column;justify-content:center">
   <div class="head"><span class="kicker" style="text-align:center">05 / CLASSIFICATION</span><h2>أنواع العضم حسب الشكل</h2><p class="lead" style="margin:auto">اتحرك لتحت وشوف الكروت بتمشي 👉</p></div>
-  <div class="track" style="margin-top:110px">
+  <div class="track" style="margin-top:230px">
    <div class="card"><span class="big">01</span><span class="sil">🦴</span><small>LONG</small><h3>Long bones</h3><p>الطول أكبر من العرض. رافعات للحركة. مثال: <span class="en">Femur, Humerus, Tibia</span>. فيها <span class="en">Diaphysis + 2 Epiphyses</span>.</p></div>
    <div class="card"><span class="big">02</span><span class="sil">🎲</span><small>SHORT</small><h3>Short bones</h3><p>شبه المكعب. ثبات وحركة محدودة. مثال: <span class="en">Carpals, Tarsals</span>. معظمها <span class="en">Spongy</span> بقشرة رفيعة.</p></div>
    <div class="card"><span class="big">03</span><span class="sil">🛡️</span><small>FLAT</small><h3>Flat bones</h3><p>رفيعة ومسطحة. حماية ومساحة لتثبيت العضلات. مثال: <span class="en">Skull, Scapula, Sternum, Ribs</span>.</p></div>
@@ -536,7 +536,7 @@ const L=$('#lattice');let lines=[];
 (function(){const ns='http://www.w3.org/2000/svg';const cols=9,rows=9,pad=30,gx=(400-pad*2)/(cols-1),gy=(400-pad*2)/(rows-1);const N=[];
 for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)N.push({x:pad+c*gx+(Math.random()-.5)*gx*.5+(r%2?gx/2:0)*.0,y:pad+r*gy+(Math.random()-.5)*gy*.5});
 const idx=(r,c)=>r*cols+c;
-for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=N[idx(r,c)];[[0,1],[1,0],[1,1],[1,-1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(rr<rows&&cc>=0&&cc<cols&&Math.random()>.18){const b=N[idx(rr,cc)];const l=document.createElementNS(ns,'line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('stroke','#efe3cf');l.setAttribute('stroke-linecap','round');L.appendChild(l);lines.push({l,thr:Math.random()})}})}
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=N[idx(r,c)];[[0,1],[1,0],[1,1],[1,-1]].forEach(([dr,dc])=>{const rr=r+dr,cc=c+dc;if(rr<rows&&cc>=0&&cc<cols&&Math.random()>.18){const b=N[idx(rr,cc)];const l=document.createElementNS(ns,'line');l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);l.setAttribute('stroke','#efe3cf');l.setAttribute('stroke-linecap','round');l.setAttribute('stroke','#f0d9b0');L.appendChild(l);lines.push({l,thr:Math.random()})}})}
 })();
 function lat(p){lines.forEach(o=>{const gone=o.thr<p*.85;const w=Math.max(.3,4.2*(1-p*.75));o.l.setAttribute('stroke-width',gone?0:w);o.l.setAttribute('opacity',gone?0:(1-p*.35))})}
 lat(0);
