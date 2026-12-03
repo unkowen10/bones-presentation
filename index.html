@@ -42,8 +42,8 @@ section{position:relative;z-index:1}
 .pad{padding:150px 0}
 .head{position:relative;margin-bottom:56px}
 .num{font-family:'Alan Sans';font-weight:900;font-size:clamp(5rem,16vw,12rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(236,230,218,.18);position:absolute;top:-34px;inset-inline-start:-6px;z-index:-1;direction:ltr;user-select:none}
-.kicker{display:flex;align-items:center;gap:14px;font-family:'Alan Sans';font-size:.74rem;letter-spacing:.32em;color:var(--amber);margin-bottom:16px;text-transform:uppercase}
-.kicker::before{content:"";width:36px;height:1px;background:var(--amber)}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:'Alan Sans';font-size:.74rem;letter-spacing:.32em;color:var(--cool);margin-bottom:16px;text-transform:uppercase;padding:7px 16px;border:1px solid rgba(90,209,196,.38);border-radius:999px;background:rgba(90,209,196,.09);backdrop-filter:blur(6px)}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cool);flex:none}
 h2{font-size:clamp(2.2rem,6vw,4.6rem);margin-bottom:20px;max-width:900px}
 p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:#cfc9bc;max-width:720px}
 .reveal{opacity:0;transform:translateY(44px) scale(.97);filter:blur(10px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
@@ -191,7 +191,14 @@ html[dir=rtl] .tl .t{text-align:right}
 .fb{margin-top:12px;color:var(--cool);display:none}
 .final{text-align:center;padding:180px 0 120px}
 .final h2{font-size:clamp(2.6rem,9vw,7rem);margin:0 auto}
-.final h2 em{font-style:normal;color:var(--amber)}
+.final h2 em{font-style:normal;background:linear-gradient(100deg,#8bf3e6 0%,#46b7ff 45%,#2e7dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:15px 0;background:rgba(5,6,10,.55);backdrop-filter:blur(8px)}
+.marq-in{display:flex;width:max-content;direction:ltr;animation:marq 30s linear infinite}
+.marq-in>span{display:flex;align-items:center;gap:40px;padding-inline-end:40px;font-family:'Alan Sans';font-size:.78rem;letter-spacing:.34em;color:var(--mute);text-transform:uppercase;white-space:nowrap}
+.marq-in svg{flex:none;opacity:.85}
+@keyframes marq{to{transform:translateX(-50%)}}
+html[lang=ar] .marq-in>span{letter-spacing:0;font-family:'CEF Arabic';font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.marq-in{animation:none}}
 footer{text-align:center;color:var(--mute);padding:34px;font-size:.8rem;position:relative;z-index:1;border-top:1px solid var(--line);letter-spacing:.08em}
 @media(max-height:720px) and (min-width:821px){
  .pad{padding:90px 0}
@@ -423,6 +430,9 @@ function build(){
  const a=lang==='ar'?1:0;const o=[];
  const H=C.hero;
  o.push(`<section id="hero" class="scene" data-n="4" data-title="Intro"><div class="stick"><div class="bg"></div><div class="shade"></div><div class="frame"><i></i><i></i><i></i><i></i></div><div class="inner"><div class="eyebrow">${T(H.eyebrow)}</div><h1>${lang==='ar'?`<span>${H.title[1]}</span>`:[...H.title[0]].map(c=>`<span>${c}</span>`).join('')}</h1><div class="sub">${T(H.sub)}</div></div>${H.caps.map((c,i)=>`<div class="cap" data-s="${i+1}">${T(c)}</div>`).join('')}<div class="stats">${H.stats.map(s=>`<div><b>${s[0]}</b>${T(s[1])}</div>`).join('')}</div><div class="hint">SCROLL<i></i></div></div></section>`);
+ const MQ=[['FEMUR','TIBIA','SKULL','PELVIS','VERTEBRA','RIBS','HUMERUS','CARPALS','PATELLA','MANDIBLE'],['عظم الفخذ','الظنبوب','الجمجمة','الحوض','الفقرات','الأضلاع','عظم العضد','عظام الرسغ','الرضفة','الفك السفلي']];
+ const mgrp=MQ[a].map(w=>`<svg width="9" height="9" viewBox="0 0 9 9"><rect x="2.5" y="2.5" width="4" height="4" transform="rotate(45 4.5 4.5)" fill="#5ad1c4"/></svg>${w}`).join(' ');
+ o.push(`<div class="marq" aria-hidden="true"><div class="marq-in"><span>${mgrp}</span><span>${mgrp}</span></div></div>`);
  const F=C.fun;
  o.push(sec('functions','Functions',`<div class="wrap">${head('01',F.k,F.h)}<p class="lead reveal d2">${T(F.l)}</p><div class="grid g5">${F.items.map((x,i)=>`<div class="card reveal d${i+1}"><div class="ico">${I(x[0])}</div><h3>${T(x[1])}</h3><p>${T(x[2])}</p></div>`).join('')}</div></div>`));
  const P=C.comp;
